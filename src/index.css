@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --animate-cube: cube 18s linear infinite;
+  --animate-tick: tick 24s linear infinite;
+  --animate-floor: floor 3s linear infinite;
+  --animate-flow: flow 1.5s linear infinite;
+  @keyframes cube { to { transform: rotateX(340deg) rotateY(360deg); } }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @keyframes floor { to { background-position: 0 64px; } }
+  @keyframes flow { to { stroke-dashoffset: -64; } }
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #050816; }
+button { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
