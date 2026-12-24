@@ -45,7 +45,7 @@ When I'm not coding, you'll find me exploring new tools, sharpening my skills an
 I'm based in Port Harcourt, Nigeria, and open to remote roles, freelance work and collaborations. Have something to build? Let's talk.`,
   projects: 'beyond-the-bus-stop/\nqueueless-nigeria/\nRoot-Stone-Holdings',
   experience: 'Add your job title — Company\nAdd your dates\nDescribe your responsibilities and impact',
-  education: 'B.Agric Tech, Soil Science Technology\nFUT Owerri, 2018-2025',
+  education: 'B.Agric Tech, Soil Science Technology\nFUTO Owerri, 2018-2025',
   contact: contact.join('\n'),
 };
 
@@ -61,58 +61,17 @@ export const experience = [
     role: 'Software Engineering Intern (Backend & Full-Stack)',
     period: 'Nov 2026 – Dec 2026',
     location: 'Remote (via Afriment)',
-    description: [
-      'Built and deployed a cattle catalogue and buyer enquiry platform for a livestock business client, featuring a public catalogue, admin dashboard and enquiry workflow.',
+    summary: `Worked as a Software Engineering Intern within the development team, contributing to both frontend and backend development. Collaborated with other developers and the UI/UX team throughout the software development process, helping translate design requirements into functional web interfaces while supporting the development and integration of server-side features. Also participated in team discussions, code reviews, testing, and general development activities.`,
 
-      'Developed a REST API with 25 endpoints using Node.js, Express and MongoDB, including session-based admin authentication, listing management, photo uploads and enquiry handling.',
-
-      'Integrated Cloudinary for image storage and Nodemailer for email notifications on new enquiries.',
-
-      'Secured the API with input validation, security headers, rate limiting and protected admin routes.',
-
-      'Wrote 32 automated tests using Jest and Supertest.',
-
-      'Built a responsive React and Tailwind CSS frontend from supplied UI/UX designs.',
-
-      'Documented the API using Swagger and Postman, deployed the application to Render and prepared handover documentation.',
-
-      'Merged 3 pull requests through GitHub code review.'
-    ],
-    technologies: [
-      'React',
-      'Vite',
-      'Tailwind CSS',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'Cloudinary',
-      'Nodemailer',
-      'Jest',
-      'Supertest'
-    ],
-    initials: 'D'
+        initials: 'D'
   },
   {
     company: 'AfriGlobe Shipping Lines',
     role: 'Office Assistant',
     period: '2016 – 2018',
     location: 'Lagos, Nigeria',
-    description: [
-      'Handled document processing, customer communication and data entry.',
+    summary: `Worked as an Office Assistant, providing administrative and operational support to ensure the smooth running of daily office activities. Responsibilities included assisting with document preparation and processing, maintaining and organizing records, handling data entry, responding to customer enquiries, and supporting general communication between the office and clients. Also assisted with routine clerical tasks and the use of office applications such as Microsoft Word and Excel.`,
 
-      'Managed 10+ documents daily and supported office record organization.',
-
-      'Handled approximately 5 customer interactions daily.',
-
-      'Used Microsoft Word and Excel for documentation and data entry.'
-    ],
-    technologies: [
-      'Microsoft Word',
-      'Microsoft Excel',
-      'Documentation',
-      'Data Entry',
-      'Customer Communication'
-    ],
     initials: 'A'
   }
 ];

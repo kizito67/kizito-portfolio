@@ -62,49 +62,22 @@ export default function Experience() {
 
                 </div>
 
-                {/* Responsibilities */}
-                <div className="space-y-3">
+             {/* Brief experience summary */}
+<p className="text-sm leading-7 text-slate-300">
+  {job.summary}
+</p>
 
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                    Key Responsibilities & Achievements
-                  </h4>
-
-                  <ul className="space-y-3">
-                    {job.description.map((item, i) => (
-                      <li
-                        key={i}
-                        className="flex gap-3 text-sm leading-6 text-slate-300"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                </div>
-
-                {/* Technologies */}
-                <div className="mt-6 border-t border-slate-700/70 pt-5">
-
-                  <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-slate-500">
-                    Tools & Technologies
-                  </h4>
-
-                  <div className="flex flex-wrap gap-2">
-                    {job.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs text-cyan-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                </div>
-
-              </div>
+{/* Technologies */}
+<div className="mt-6 flex flex-wrap gap-2">
+  {job.technologies.map((tech) => (
+    <span
+      key={tech}
+      className="rounded-md border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs text-cyan-200"
+    >
+      {tech}
+    </span>
+  ))}
+</div>
 
               {/* Timeline marker */}
               <div className="absolute left-[-1px] top-6 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-cyan-400 bg-slate-950 text-xs font-bold text-cyan-300 shadow-[0_0_20px_#06b6d455] md:relative md:left-auto md:top-0 md:col-start-2 md:row-start-1 md:mx-auto md:mt-6 md:h-12 md:w-12 md:text-base">
