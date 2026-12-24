@@ -15,8 +15,12 @@ export const projects = [
   },
   {
     name: 'Root Stone Holdings', tag: 'Cattle catalogue and enquiry platform · Full-Stack Developer, Diastral Web Solutions', image: '/rsh.png', url: 'https://rhs-client.onrender.com/',
-    text: 'QueueLess Nigeria is a web app I built to cut the time people spend waiting in long queues. It serves customers, business owners, staff and administrators, each with role-based access to their own tools. Customers can search verified organisations and services, book an appointment for a chosen date and time and receive a digital queue ticket. They can check in on arrival, follow the queue live, see how many people are ahead and their estimated waiting time, and view or cancel their bookings. Business owners can register their organisation for verification, choose a subscription plan, manage services, staff and billing, and view business statistics. Staff have a dedicated queue console where they call the next customer, mark people as served, skip, recall or cancel appointments, and pause or resume the queue. Administrators review and verify organisations, suspend accounts where needed and monitor service demand. I built the frontend with React, secured accounts with JWT authentication and used Socket.IO so queue updates appear instantly without refreshing the page.',
-    stack: ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Socket.IO', 'Helmet',]
+    text: `Root Stone Holdings is a web platform that presents the company's cattle in an online catalogue and gives interested buyers a simple way to make enquiries. Visitors can browse featured and available listings, view the details of each one and send an enquiry or contact message.
+
+Administrators sign in to a protected dashboard where they can manage listings, photos and enquiries. The UI designs came from the UI/UX team.
+
+I worked on both the frontend and backend. The frontend uses React, Vite and Tailwind CSS, while the backend uses Node.js, Express and MongoDB with session-based login, Cloudinary for photos, request validation and rate limiting.`,
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL','Cloudinary', 'Helmet',]
   },
 ];
 
