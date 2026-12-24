@@ -1,5 +1,5 @@
 // Edit your details here.
-export const contact = ['[YOUR EMAIL]', '[YOUR GITHUB]', '[YOUR LINKEDIN]'];
+export const contact = ['oluigbokizito@gmail.com', 'https://github.com/kizito67', 'https://www.linkedin.com/in/chiagoziem-oluigbo-0379312bb'];
 
 // Put screenshots in /public (btbs.png, queueless.png) and add your website links.
 export const projects = [
@@ -68,7 +68,7 @@ export const experience = [
   {
     company: 'AfriGlobe Shipping Lines',
     role: 'Office Assistant',
-    period: '2016 – 2018',
+    period: 'Apr 2016 – Oct 2018',
     location: 'Lagos, Nigeria',
     summary: `Worked as an Office Assistant, providing administrative and operational support to ensure the smooth running of daily office activities. Responsibilities included assisting with document preparation and processing, maintaining and organizing records, handling data entry, responding to customer enquiries, and supporting general communication between the office and clients. Also assisted with routine clerical tasks and the use of office applications such as Microsoft Word and Excel.`,
 
