@@ -3,12 +3,21 @@ export const contact = ['[YOUR EMAIL]', '[YOUR GITHUB]', '[YOUR LINKEDIN]'];
 
 // Put screenshots in /public (btbs.png, queueless.png) and add your website links.
 export const projects = [
-  { name: 'Beyond The Bus Stop', tag: 'Sole backend developer', image: '/btbs.png', url: '',
-    text: 'Beyond The Bus Stop helps commuters find their way on informal and formal public transport, including danfo, BRT, keke and taxis. Users search routes by origin and destination and see fare ranges based on commuter confirmations, with confidence scores showing how reliable and recent the information is. Commuters keep it current by confirming fares, filing reports and leaving reviews. It also supports safer travel through trusted contacts, live trip sharing, public share links, emergency information and nearby hospitals and police stations. Businesses can list themselves, pay for subscriptions and sponsored placements, and track their views.',
-    stack: ['Node.js', 'Express', 'MongoDB', 'Socket.IO'] },
-  { name: 'QueueLess Nigeria', tag: 'Web app', image: '/queueless.png', url: '',
-    text: 'Queue management and booking.',
-    stack: ['React', 'Tailwind CSS', 'Node.js', 'MongoDB'] },
+  {
+    name: 'Beyond The Bus Stop', tag: 'Real-time transit navigation app · Backend Developer', image: '/btbs.png', url: 'https://btbs.tomisin.site',
+    text: 'Beyond The Bus Stop helps commuters find their way on informal and formal public transport, including danfo, BRT, keke and taxis. Users search routes by origin and destination and see fare ranges based on commuter confirmations, with confidence scores showing how reliable and recent the information is. Commuters keep it current by confirming fares, filing reports and leaving reviews. It also supports safer travel through trusted contacts, live trip sharing, public share links, emergency information and nearby hospitals and police stations. Businesses can list themselves, pay for subscriptions and sponsored placements, and track their views. I worked on the backend as part of a team of about 20 people. It uses Socket.IO for live location updates, with Redis support for caching, rate limiting and running across multiple instances. Accounts are protected with email OTP verification and password reset, while Paystack handles subscription payments and users receive web push and in-app notifications. An admin dashboard lets administrators manage users, routes and businesses, send announcements and view analytics and audit logs. Background jobs take care of expiring subscriptions, stale trips, confidence updates and announcements.',
+    stack: ['Node.js', 'Typescript', 'Express', 'MongoDB', 'Socket.IO', 'Redis']
+  },
+  {
+    name: 'QueueLess Nigeria', tag: 'Queue management and appointment booking platform · Full-Stack Developer', image: '/queueless.png', url: 'https://queueless-ng.vercel.app',
+    text: 'QueueLess Nigeria is a web app I built to cut the time people spend waiting in long queues. It serves customers, business owners, staff and administrators, each with role-based access to their own tools. Customers can search verified organisations and services, book an appointment for a chosen date and time and receive a digital queue ticket. They can check in on arrival, follow the queue live, see how many people are ahead and their estimated waiting time, and view or cancel their bookings. Business owners can register their organisation for verification, choose a subscription plan, manage services, staff and billing, and view business statistics. Staff have a dedicated queue console where they call the next customer, mark people as served, skip, recall or cancel appointments, and pause or resume the queue. Administrators review and verify organisations, suspend accounts where needed and monitor service demand. I built the frontend with React, secured accounts with JWT authentication and used Socket.IO so queue updates appear instantly without refreshing the page.',
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Socket.IO', 'Helmet',]
+  },
+  {
+    name: 'Root Stone Holdings', tag: 'Cattle catalogue and enquiry platform · Full-Stack Developer, Diastral Web Solutions', image: '/rsh.png', url: 'https://rhs-client.onrender.com/',
+    text: 'QueueLess Nigeria is a web app I built to cut the time people spend waiting in long queues. It serves customers, business owners, staff and administrators, each with role-based access to their own tools. Customers can search verified organisations and services, book an appointment for a chosen date and time and receive a digital queue ticket. They can check in on arrival, follow the queue live, see how many people are ahead and their estimated waiting time, and view or cancel their bookings. Business owners can register their organisation for verification, choose a subscription plan, manage services, staff and billing, and view business statistics. Staff have a dedicated queue console where they call the next customer, mark people as served, skip, recall or cancel appointments, and pause or resume the queue. Administrators review and verify organisations, suspend accounts where needed and monitor service demand. I built the frontend with React, secured accounts with JWT authentication and used Socket.IO so queue updates appear instantly without refreshing the page.',
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Socket.IO', 'Helmet',]
+  },
 ];
 
 export const skills = [
