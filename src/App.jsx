@@ -117,6 +117,7 @@ export default function App() {
   const [command, setCommand] = useState('whoami');
   const [skill, setSkill] = useState('React');
   const [step, setStep] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [, title, snippet] = steps[step];
 
@@ -126,25 +127,83 @@ export default function App() {
       className="min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_70%_0,#312e81,#050816_55%)] font-sans text-sky-100"
     >
       <main className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-8">
-        {/* Navigation */}
-        <nav className={`${panel} flex flex-wrap justify-between gap-4 !py-4`}>
-          <strong>CK ◇ Neural interface</strong>
 
-          <div className="flex gap-6 text-cyan-300">
-            <a href="#sim">Simulator</a>
-            <a href="#experience">Experience</a>
-            <a href="#work">Projects</a>
-            <a href="#contact">Contact</a>
+        {/* Navigation */}
+        <nav className={`${panel} relative z-50 flex flex-wrap items-center justify-between gap-4 !py-4`}>
+          <strong className="text-lg">CK ◇ Neural interface</strong>
+
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-6 text-cyan-300 md:flex">
+            <a href="#sim" className="transition hover:text-white">
+              Simulator
+            </a>
+            <a href="#experience" className="transition hover:text-white">
+              Experience
+            </a>
+            <a href="#work" className="transition hover:text-white">
+              Projects
+            </a>
+            <a href="#contact" className="transition hover:text-white">
+              Contact
+            </a>
           </div>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-cyan-400/30 text-2xl text-cyan-300 transition hover:bg-cyan-400/10 md:hidden"
+          >
+            {menuOpen ? '✕' : '☰'}
+          </button>
+
+          {/* Mobile Dropdown Menu */}
+          {menuOpen && (
+            <div className="absolute left-0 right-0 top-full z-50 mt-3 flex flex-col gap-4 rounded-xl border border-sky-400/30 bg-slate-950 p-5 text-cyan-300 shadow-xl md:hidden">
+              <a
+                href="#sim"
+                onClick={() => setMenuOpen(false)}
+                className="transition hover:text-white"
+              >
+                Simulator
+              </a>
+
+              <a
+                href="#experience"
+                onClick={() => setMenuOpen(false)}
+                className="transition hover:text-white"
+              >
+                Experience
+              </a>
+
+              <a
+                href="#work"
+                onClick={() => setMenuOpen(false)}
+                className="transition hover:text-white"
+              >
+                Projects
+              </a>
+
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="transition hover:text-white"
+              >
+                Contact
+              </a>
+            </div>
+          )}
         </nav>
 
+        {/* Theme Options */}
         <Options
           items={Object.keys(themes)}
           value={theme}
           onChange={setTheme}
         />
 
-        {/* Skills ticker */}
+        {/* Skills Ticker */}
         <div
           aria-hidden="true"
           className="overflow-hidden whitespace-nowrap border-y border-sky-400/25 py-3 font-mono text-cyan-300"
@@ -247,7 +306,7 @@ export default function App() {
           </button>
         </section>
 
-        {/* Command terminal and skill core */}
+        {/* Command Terminal and Skill Core */}
         <section className="grid gap-6 md:grid-cols-2">
           <div className={`${panel} flex flex-col gap-5`}>
             <h2 className="text-2xl font-bold">Command terminal</h2>
@@ -313,7 +372,6 @@ export default function App() {
           </p>
 
           <div className="mt-8 flex items-center justify-center gap-8">
-            {/* Gmail */}
             <a
               href="mailto:YOUR_EMAIL@gmail.com"
               aria-label="Send me an email"
@@ -323,7 +381,6 @@ export default function App() {
               <SiGmail />
             </a>
 
-            {/* GitHub */}
             <a
               href="https://github.com/kizito67"
               target="_blank"
@@ -335,7 +392,6 @@ export default function App() {
               <FaGithub />
             </a>
 
-            {/* LinkedIn */}
             <a
               href="https://linkedin.com/in/chiagoziem-oluigbo-0379312bb"
               target="_blank"
@@ -348,8 +404,10 @@ export default function App() {
             </a>
           </div>
         </footer>
+
       </main>
 
+      {/* Footer Background */}
       <div
         aria-hidden="true"
         className="h-48 animate-floor bg-[linear-gradient(#22d3ee55_1px,transparent_1px),linear-gradient(90deg,#22d3ee55_1px,transparent_1px)] bg-[size:64px_64px] [transform:perspective(300px)_rotateX(55deg)_scale(1.5)]"
