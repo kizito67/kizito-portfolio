@@ -67,17 +67,7 @@ export default function Experience() {
   {job.summary}
 </p>
 
-{/* Technologies */}
-<div className="mt-6 flex flex-wrap gap-2">
-  {job.technologies.map((tech) => (
-    <span
-      key={tech}
-      className="rounded-md border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs text-cyan-200"
-    >
-      {tech}
-    </span>
-  ))}
-</div>
+
  </div>
 
               {/* Timeline marker */}
