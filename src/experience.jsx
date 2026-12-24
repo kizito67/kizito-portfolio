@@ -78,6 +78,7 @@ export default function Experience() {
     </span>
   ))}
 </div>
+ </div>
 
               {/* Timeline marker */}
               <div className="absolute left-[-1px] top-6 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-cyan-400 bg-slate-950 text-xs font-bold text-cyan-300 shadow-[0_0_20px_#06b6d455] md:relative md:left-auto md:top-0 md:col-start-2 md:row-start-1 md:mx-auto md:mt-6 md:h-12 md:w-12 md:text-base">
