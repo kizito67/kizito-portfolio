@@ -20,19 +20,35 @@ function Options({ items, value, onChange }) {
   );
 }
 
-function Project({ name, tag, image, url, text }) {
+function Project({ name, tag, image, url, text, stack, reverse }) {
   const [broken, setBroken] = useState(false);
   return (
-    <article className={`${panel} flex flex-col gap-4`}>
-      <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-slate-800">
+    <article className={`${panel} flex flex-col gap-6 ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
+      <div className="flex shrink-0 items-start justify-center overflow-hidden rounded-xl bg-slate-800 lg:w-1/2 lg:self-start">
         {broken ? <span>Screenshot coming soon</span> :
-          <img src={image} alt={`${name} screenshot`} onError={() => setBroken(true)} className="h-full w-full object-cover" />}
+          <img src={image} alt={`${name} screenshot`} onError={() => setBroken(true)} className="h-auto w-full object-contain" />}
       </div>
-      <p className="text-cyan-300">{tag}</p>
-      <h3 className="text-3xl font-bold">{name}</h3>
-      <p>{text}</p>
-      {url && <a href={url} target="_blank" rel="noopener noreferrer"
-        className="self-start rounded-lg border border-cyan-300 px-5 py-3">Visit website</a>}
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
+        <p className="text-cyan-300">{tag}</p>
+        <h3 className="text-3xl font-bold">{name}</h3>
+        <p className="leading-7">{text}</p>
+        <div className="flex flex-wrap gap-3">
+          {stack?.map((technology) => (
+            <span key={technology} className="rounded-md border border-sky-300/40 px-4 py-2 font-mono text-sm text-sky-100">
+              {technology}
+            </span>
+          ))}
+        </div>
+        <a href={url || undefined} target={url ? '_blank' : undefined} rel={url ? 'noopener noreferrer' : undefined}
+          aria-disabled={!url} className={`inline-flex items-center gap-2 font-medium text-cyan-300 ${!url ? 'cursor-not-allowed opacity-50' : 'hover:text-white'}`}>
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M14 3h7v7" />
+            <path d="M10 14 21 3" />
+            <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+          </svg>
+          Live
+        </a>
+      </div>
     </article>
   );
 }
@@ -90,7 +106,7 @@ export default function App() {
           <div className={`${panel} flex flex-col gap-5`}>
             <h2 className="text-2xl font-bold">Command terminal</h2>
             <Options items={Object.keys(commands)} value={command} onChange={setCommand} />
-            <pre aria-live="polite" className={`${code} min-h-40`}>{`> ${command}\n${commands[command]}`}</pre>
+            <pre aria-live="polite" className={`${code} min-h-40 max-h-96 overflow-y-auto scrollbar-hidden`}>{`> ${command}\n${commands[command]}`}</pre>
           </div>
           <div className={`${panel} flex flex-col gap-5`}>
             <h2 className="text-2xl font-bold">Skill core</h2>
@@ -103,8 +119,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="work" className="grid gap-6 md:grid-cols-2">
-          {projects.map((p) => <Project key={p.name} {...p} />)}
+        <section id="work" className="grid gap-6">
+          {projects.map((p, index) => <Project key={p.name} {...p} reverse={index % 2 === 1} />)}
         </section>
 
         <footer id="contact" className={`${panel} text-center`}>
