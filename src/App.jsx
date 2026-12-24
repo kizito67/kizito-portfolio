@@ -373,7 +373,7 @@ export default function App() {
 
           <div className="mt-8 flex items-center justify-center gap-8">
             <a
-              href="mailto:YOUR_EMAIL@gmail.com"
+              href="mailto:oluigbokizito@gmail.com"
               aria-label="Send me an email"
               title="Email me"
               className="text-3xl text-slate-400 transition-all duration-300 hover:-translate-y-2 hover:text-red-400"
