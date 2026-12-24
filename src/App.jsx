@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { contact, projects, skills, commands, steps } from './data';
+import Experience from './experience';
 
 const panel = 'min-w-0 rounded-2xl border border-sky-400/25 bg-slate-900/70 p-6 md:p-8 shadow-[0_0_48px_#6366f126]';
 const code = 'overflow-x-auto whitespace-pre-wrap rounded-xl bg-black/70 p-5 font-mono text-sm leading-7 text-green-300';
@@ -65,7 +66,7 @@ export default function App() {
       <main className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-8">
         <nav className={`${panel} flex flex-wrap justify-between gap-4 !py-4`}>
           <strong>CK ◇ Neural interface</strong>
-          <div className="flex gap-6 text-cyan-300"><a href="#sim">Simulator</a><a href="#work">Projects</a><a href="#contact">Contact</a></div>
+          <div className="flex gap-6 text-cyan-300"><a href="#sim">Simulator</a>  <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#contact">Contact</a></div>
         </nav>
         <Options items={Object.keys(themes)} value={theme} onChange={setTheme} />
         <div aria-hidden="true" className="overflow-hidden whitespace-nowrap border-y border-sky-400/25 py-3 font-mono text-cyan-300">
@@ -119,11 +120,17 @@ export default function App() {
           </div>
         </section>
 
-        <section id="work" className="grid gap-6">
-          {projects.map((p, index) => <Project key={p.name} {...p} reverse={index % 2 === 1} />)}
-        </section>
+{/* Projects */}
+<section id="work" className="grid gap-6">
+  {projects.map((p, index) => (
+    <Project key={p.name} {...p} reverse={index % 2 === 1} />
+  ))}
+</section>
 
-        <footer id="contact" className={`${panel} text-center`}>
+{/* Work Experience Timeline */}
+<Experience />
+
+    <footer id="contact" className={`${panel} text-center`}>
           <h2 className="text-3xl font-bold">Open a connection</h2>
           <div className="mt-4 flex flex-wrap justify-center gap-6">{contact.map((c) => <span key={c}>{c}</span>)}</div>
         </footer>
